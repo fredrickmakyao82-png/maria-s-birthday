@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211a29">
+<title>A Little Place for Maria</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #211a29;
+  color: #fff1df;
+  font-family: Georgia, serif;
+  line-height: 1.8;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 15%, #70465d, transparent 65%),
+    linear-gradient(145deg, #211a29, #39283c);
+}
+
+.flower {
+  font-size: 45px;
+  color: #f2b6c6;
+}
+
+.label {
+  color: #e9c58c;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(42px, 11vw, 72px);
+  font-weight: normal;
+  line-height: 1.12;
+  margin: 25px 0;
+}
+
+.hero p {
+  max-width: 400px;
+  color: #d4c3d2;
+  font-size: 17px;
+}
+
+a.button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: #f2b6c6;
+  color: #302132;
+  text-decoration: none;
+  font: bold 13px Arial, sans-serif;
+}
+
+section {
+  max-width: 720px;
+  margin: auto;
+  padding: 75px 24px;
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 12px 0 20px;
+}
+
+.intro {
+  color: #c8b9cb;
+}
+
+.card {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 18px;
+  background: #30263a;
+  border: 1px solid #ffffff16;
+}
+
+.word {
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.word strong {
+  display: block;
+  color: #f2b6c6;
+  font-size: 21px;
+}
+
+.word span {
+  color: #c8b9cb;
+  font-size: 14px;
+}
+
+.riddle {
+  padding: 18px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+
+button {
+  padding: 10px 18px;
+  border: 1px solid #f2b6c6;
+  border-radius: 25px;
+  background: transparent;
+  color: #f2b6c6;
+  cursor: pointer;
+}
+
+.answer {
+  display: none;
+  color: #e9c58c;
+}
+
+.letter {
+  font-size: 17px;
+  line-height: 2;
+}
+
+footer {
+  padding: 45px 20px;
+  background: #19141f;
+  color: #c8b9cb;
+  text-align: center;
+  font-size: 13px;
+}
+
+.heart {
+  color: #f2b6c6;
+  font-size: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="flower">✿</div>
+  <div class="label">A little birthday surprise</div>
+
+  <h1>A little place<br>for our little moments</h1>
+
+  <p>
+    Some moments deserve to be kept.
+    Some words deserve their own language.
+    And some people deserve a little celebration.
+  </p>
+
+  <a class="button" href="#birthday">Come inside ♡</a>
+</header>
+
+<section id="birthday">
+  <div class="label">December 9</div>
+  <h2>Happy Birthday, Maria 🌷</h2>
+
+  <p class="intro">
+    I hope this new chapter brings you beautiful discoveries,
+    peaceful days, laughter that comes easily and many reasons
+    to be proud of yourself.
+  </p>
+</section>
+
+<section id="dictionary">
+  <div class="label">A language of our own</div>
+  <h2>Our little dictionary</h2>
+
+  <p class="intro">
+    Not every language needs a dictionary.
+    Sometimes two people invent their own.
+  </p>
+
+  <div class="card">
+    <div class="word">
+      <strong>Vora</strong>
+      <span>A unique bond between us.</span>
+    </div>
+
+    <div class="word">
+      <strong>Suna</strong>
+      <span>A sanctuary. A place of calm.</span>
+    </div>
+
+    <div class="word">
+      <strong>Miri</strong>
+      <span>Physical warmth and comfort.</span>
+    </div>
+
+    <div class="word">
+      <strong>Kalo</strong>
+      <span>I am here with you. I am listening.</span>
+    </div>
+
+    <div class="word">
+      <strong>Zaya</strong>
+      <span>A shared secret or inside joke.</span>
+    </div>
+
+    <div class="word">
+      <strong>Palo</strong>
+      <span>Everything is okay. Peace.</span>
+    </div>
+
+    <div class="word">
+      <strong>Dene</strong>
+      <span>Home, regardless of location.</span>
+    </div>
+
+    <div class="word">
+      <strong>Luma</strong>
+      <span>The joy of being together.</span>
+    </div>
+
+    <div class="word">
+      <strong>Talo</strong>
+      <span>Pause. Breathe.</span>
+    </div>
+
+    <div class="word">
+      <strong>Astra</strong>
+      <span>A shared path and possibilities ahead.</span>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="label">A little brain exercise</div>
+  <h2>Four little riddles</h2>
+
+  <div class="card">
+
+    <div class="riddle">
+      <p>What has keys but cannot open a single door?</p>
+      <button onclick="showAnswer(0)">Reveal answer</button>
+      <p class="answer" id="a0">A piano 🎹</p>
+    </div>
+
+    <div class="riddle">
+      <p>The more you take, the more you leave behind. What am I?</p>
+      <button onclick="showAnswer(1)">Reveal answer</button>
+      <p class="answer" id="a1">Footsteps 👣</p>
+    </div>
+
+    <div class="riddle">
+      <p>What gets wetter the more it dries?</p>
+      <button onclick="showAnswer(2)">Reveal answer</button>
+      <p class="answer" id="a2">A towel!</p>
+    </div>
+
+    <div class="riddle">
+      <p>What can travel around the world while staying in one corner?</p>
+      <button onclick="showAnswer(3)">Reveal answer</button>
+      <p class="answer" id="a3">A postage stamp ✉️</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="note">
+  <div class="label">A little birthday note</div>
+  <h2>Keep being you</h2>
+
+  <div class="card letter">
+    Happy Birthday, Maria.
+
+    <br><br>
+
+    I hope you never lose that curious side of you.
+    Keep discovering things, learning new words,
+    laughing at ridiculous jokes and finding beauty
+    in the little things.
+
+    <br><br>
+
+    May this year bring you opportunities that excite you,
+    people who appreciate you, good health and moments
+    that make you genuinely happy.
+
+    <br><br>
+
+    Keep being wonderfully you.
+
+    <br><br>
+
+    <span class="heart">♡</span>
+  </div>
+</section>
+
+<footer>
+  Made with care, one little detail at a time.
+  <p class="heart">✿</p>
+</footer>
+
+<script>
+function showAnswer(number) {
+  const answer = document.getElementById("a" + number);
+  answer.style.display =
+    answer.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
