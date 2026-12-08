@@ -1,318 +1,476 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#211a29">
-<title>A Little Place for Maria</title>
+<meta name="robots" content="noindex, nofollow">
+<title>A Little Book of Us</title>
 
 <style>
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap');
 
-body {
-  margin: 0;
-  background: #211a29;
-  color: #fff1df;
-  font-family: Georgia, serif;
-  line-height: 1.8;
+:root {
+  --paper:#f7efdf;
+  --paper2:#fffaf0;
+  --ink:#49352f;
+  --rose:#a65f65;
+  --olive:#777b59;
+  --line:#dfcdb4;
 }
 
-.hero {
-  min-height: 100vh;
-  padding: 35px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
   background:
-    radial-gradient(ellipse at 50% 15%, #70465d, transparent 65%),
-    linear-gradient(145deg, #211a29, #39283c);
+    radial-gradient(ellipse at 10% 10%,#e8d9bd 0,transparent 35%),
+    radial-gradient(ellipse at 90% 40%,#e9d8cb 0,transparent 35%),
+    #eee2cc;
+}
+
+.page {
+  max-width:850px;
+  margin:25px auto;
+  padding:clamp(16px,5vw,48px);
+  background:var(--paper);
+  box-shadow:0 12px 45px #5a403326;
+  border:1px solid #e2d2b9;
+  position:relative;
+  overflow:hidden;
+}
+
+.page:before {
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:12px;
+  width:2px;
+  background:#d9bfa9;
+  opacity:.6;
+}
+
+.top-note {
+  text-align:center;
+  font-family:'Kalam',cursive;
+  color:var(--rose);
+  font-size:15px;
+  letter-spacing:1px;
+}
+
+.cover {
+  min-height:390px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:35px 12px;
+  position:relative;
+  border-bottom:1px dashed #c9b59a;
 }
 
 .flower {
-  font-size: 45px;
-  color: #f2b6c6;
+  color:var(--olive);
+  font-size:32px;
+  letter-spacing:10px;
+  margin:15px 0;
 }
 
-.label {
-  color: #e9c58c;
-  font: 11px Arial, sans-serif;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+.cover h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,10vw,82px);
+  font-weight:500;
+  line-height:.95;
+  margin:12px 0;
+  color:#70464a;
 }
 
-h1 {
-  font-size: clamp(42px, 11vw, 72px);
-  font-weight: normal;
-  line-height: 1.12;
-  margin: 25px 0;
+.cover p {
+  font-family:'Kalam',cursive;
+  font-size:19px;
+  color:#806c58;
 }
 
-.hero p {
-  max-width: 400px;
-  color: #d4c3d2;
-  font-size: 17px;
+.date {
+  margin-top:22px;
+  font-size:12px;
+  letter-spacing:3px;
+  color:var(--olive);
+  text-transform:uppercase;
 }
 
-a.button {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 12px 25px;
-  border-radius: 30px;
-  background: #f2b6c6;
-  color: #302132;
-  text-decoration: none;
-  font: bold 13px Arial, sans-serif;
+.sticker {
+  position:absolute;
+  right:4%;
+  top:13%;
+  transform:rotate(10deg);
+  border:1px solid #c58f89;
+  padding:10px 13px;
+  color:var(--rose);
+  font-family:'Kalam',cursive;
+  font-size:14px;
 }
 
 section {
-  max-width: 720px;
-  margin: auto;
-  padding: 75px 24px;
+  padding:38px 0;
+  border-bottom:1px dashed #c9b59a;
+}
+
+.section-label {
+  text-align:center;
+  color:var(--olive);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
 }
 
 h2 {
-  font-size: 36px;
-  font-weight: normal;
-  line-height: 1.2;
-  margin: 12px 0 20px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+  text-align:center;
+  font-weight:500;
+  color:#70464a;
+  margin:8px 0 24px;
 }
 
 .intro {
-  color: #c8b9cb;
+  text-align:center;
+  max-width:550px;
+  margin:0 auto;
+  line-height:1.8;
+  color:#746052;
 }
 
-.card {
-  margin-top: 25px;
-  padding: 25px;
-  border-radius: 18px;
-  background: #30263a;
-  border: 1px solid #ffffff16;
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  margin-top:28px;
+}
+
+.polaroid {
+  background:#fffdf7;
+  padding:11px 11px 17px;
+  box-shadow:0 5px 13px #6c50301c;
+  transform:rotate(-1.5deg);
+}
+
+.polaroid:nth-child(even) { transform:rotate(1.8deg); }
+
+.photo-space {
+  min-height:145px;
+  background:
+    linear-gradient(135deg,#e8d9c4,#f2e8d8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#927c68;
+  font-family:'Kalam',cursive;
+  padding:15px;
+  font-size:15px;
+}
+
+.polaroid p {
+  font-family:'Kalam',cursive;
+  text-align:center;
+  margin:12px 0 0;
+  font-size:15px;
+}
+
+.small-date {
+  text-align:center;
+  font-size:10px;
+  color:#9a8977;
+  margin-top:4px;
+}
+
+.dictionary {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:25px;
 }
 
 .word {
-  padding: 13px 0;
-  border-bottom: 1px solid #ffffff20;
+  background:#fffaf0;
+  padding:17px;
+  border:1px solid #e5d6bf;
+  box-shadow:2px 3px 0 #e8dac7;
 }
 
-.word strong {
-  display: block;
-  color: #f2b6c6;
-  font-size: 21px;
+.word h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  color:var(--rose);
+  margin:0 0 5px;
 }
 
-.word span {
-  color: #c8b9cb;
-  font-size: 14px;
+.word p {
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+  color:#776454;
+}
+
+.word small {
+  display:block;
+  margin-top:9px;
+  font-family:'Kalam',cursive;
+  color:var(--olive);
+}
+
+.game {
+  max-width:570px;
+  margin:auto;
 }
 
 .riddle {
-  padding: 18px 0;
-  border-bottom: 1px solid #ffffff20;
+  background:#fffaf0;
+  border:1px solid #e3d4bd;
+  padding:19px;
+  margin:13px 0;
 }
 
-button {
-  padding: 10px 18px;
-  border: 1px solid #f2b6c6;
-  border-radius: 25px;
-  background: transparent;
-  color: #f2b6c6;
-  cursor: pointer;
+.riddle p {
+  line-height:1.6;
+  margin-top:0;
+}
+
+.riddle button {
+  background:#806b56;
+  border:0;
+  color:white;
+  border-radius:20px;
+  padding:9px 17px;
+  font-family:inherit;
+  cursor:pointer;
 }
 
 .answer {
-  display: none;
-  color: #e9c58c;
+  display:none;
+  color:var(--olive);
+  font-family:'Kalam',cursive;
+  margin-top:12px;
+}
+
+.song-note {
+  max-width:520px;
+  margin:auto;
+  padding:22px;
+  background:#eee4d2;
+  text-align:center;
+  font-family:'Kalam',cursive;
+  line-height:1.8;
+  transform:rotate(-.5deg);
 }
 
 .letter {
-  font-size: 17px;
-  line-height: 2;
+  max-width:580px;
+  margin:auto;
+  padding:25px;
+  background:#fffaf0;
+  border:1px solid #e4d5bf;
+  box-shadow:3px 4px 0 #e6d7c2;
+  line-height:1.9;
+  color:#665346;
 }
 
-footer {
-  padding: 45px 20px;
-  background: #19141f;
-  color: #c8b9cb;
-  text-align: center;
-  font-size: 13px;
+.letter .signature {
+  font-family:'Kalam',cursive;
+  color:var(--rose);
+  font-size:21px;
+  text-align:right;
+  margin-top:20px;
 }
 
-.heart {
-  color: #f2b6c6;
-  font-size: 25px;
+.footer {
+  padding:35px 0 12px;
+  text-align:center;
+  font-family:'Kalam',cursive;
+  color:#8a7561;
 }
 
+.footer span { color:var(--rose); }
+
+@media(max-width:520px) {
+  .page { margin:0; padding:25px 23px; }
+  .gallery { gap:13px; }
+  .photo-space { min-height:115px; font-size:13px; }
+  .dictionary { gap:9px; }
+  .word { padding:13px; }
+  .word h3 { font-size:22px; }
+  .sticker { right:0; top:7%; }
+}
 </style>
 </head>
 
 <body>
+<main class="page">
 
-<header class="hero">
-  <div class="flower">✿</div>
-  <div class="label">A little birthday surprise</div>
+<div class="top-note">a little collection, made with care</div>
 
-  <h1>A little place<br>for our little moments</h1>
-
-  <p>
-    Some moments deserve to be kept.
-    Some words deserve their own language.
-    And some people deserve a little celebration.
-  </p>
-
-  <a class="button" href="#birthday">Come inside ♡</a>
+<header class="cover">
+  <div class="sticker">for your day ♡</div>
+  <div class="flower">✿ ❀ ✿</div>
+  <p>To someone who makes ordinary moments special</p>
+  <h1>A Little<br>Book of Us</h1>
+  <p>Some moments deserve their own pages.</p>
+  <div class="date">December 9 · Your Birthday</div>
+  <div class="flower">❀</div>
 </header>
 
-<section id="birthday">
-  <div class="label">December 9</div>
-  <h2>Happy Birthday, Maria 🌷</h2>
-
+<section>
+  <div class="section-label">chapter one</div>
+  <h2>A few little moments</h2>
   <p class="intro">
-    I hope this new chapter brings you beautiful discoveries,
-    peaceful days, laughter that comes easily and many reasons
-    to be proud of yourself.
+    Not every beautiful thing needs a grand occasion.
+    Sometimes it is the small, ordinary moments that
+    become the ones we remember.
   </p>
+
+  <div class="gallery">
+    <div class="polaroid">
+      <div class="photo-space">A little space for a favourite photo</div>
+      <p>The beginning of a story</p>
+      <div class="small-date">A moment worth keeping</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="photo-space">A place for another memory</div>
+      <p>One of those little days</p>
+      <div class="small-date">Saved in these pages</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="photo-space">A smile belongs here</div>
+      <p>Something to smile about</p>
+      <div class="small-date">A little piece of happiness</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="photo-space">One more memory goes here</div>
+      <p>And another page</p>
+      <div class="small-date">The collection continues</div>
+    </div>
+  </div>
 </section>
 
-<section id="dictionary">
-  <div class="label">A language of our own</div>
+<section>
+  <div class="section-label">chapter two</div>
   <h2>Our little dictionary</h2>
-
   <p class="intro">
-    Not every language needs a dictionary.
-    Sometimes two people invent their own.
+    Remember these? Or should we learn them all over again?
+    A tiny language we once made up, just for fun.
   </p>
 
-  <div class="card">
-    <div class="word">
-      <strong>Vora</strong>
-      <span>A unique bond between us.</span>
+  <div class="dictionary">
+    <div class="word"><h3>Vora</h3><p>The unique bond between us.</p><small>noun · our own word</small></div>
+    <div class="word"><h3>Suna</h3><p>A place where you feel safe.</p><small>noun · our own word</small></div>
+    <div class="word"><h3>Miri</h3><p>Warmth and the comfort of being close.</p><small>noun · our own word</small></div>
+    <div class="word"><h3>Kalo</h3><p>I am here with you. I am listening.</p><small>phrase · our own word</small></div>
+    <div class="word"><h3>Zaya</h3><p>A shared secret or inside joke.</p><small>noun · our own word</small></div>
+    <div class="word"><h3>Palo</h3><p>Everything is okay. Breathe.</p><small>phrase · our own word</small></div>
+    <div class="word"><h3>Dene</h3><p>Home, regardless of the place.</p><small>noun · our own word</small></div>
+    <div class="word"><h3>Luma</h3><p>The joy of simply being together.</p><small>noun · our own word</small></div>
+    <div class="word"><h3>Talo</h3><p>A little reminder to pause and breathe.</p><small>phrase · our own word</small></div>
+    <div class="word"><h3>Astra</h3><p>A path or future we imagine.</p><small>noun · our own word</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">chapter three</div>
+  <h2>A little brain break</h2>
+  <p class="intro">Let's see if these riddles can catch you out.</p>
+
+  <div class="game">
+    <div class="riddle">
+      <p><strong>01.</strong> What has keys but cannot open a single lock?</p>
+      <button onclick="reveal(1)">Reveal answer</button>
+      <div class="answer" id="answer1">A piano.</div>
     </div>
 
-    <div class="word">
-      <strong>Suna</strong>
-      <span>A sanctuary. A place of calm.</span>
+    <div class="riddle">
+      <p><strong>02.</strong> The more you take, the more you leave behind. What are they?</p>
+      <button onclick="reveal(2)">Reveal answer</button>
+      <div class="answer" id="answer2">Footsteps.</div>
     </div>
 
-    <div class="word">
-      <strong>Miri</strong>
-      <span>Physical warmth and comfort.</span>
+    <div class="riddle">
+      <p><strong>03.</strong> What gets wetter the more it dries?</p>
+      <button onclick="reveal(3)">Reveal answer</button>
+      <div class="answer" id="answer3">A towel.</div>
     </div>
 
-    <div class="word">
-      <strong>Kalo</strong>
-      <span>I am here with you. I am listening.</span>
-    </div>
-
-    <div class="word">
-      <strong>Zaya</strong>
-      <span>A shared secret or inside joke.</span>
-    </div>
-
-    <div class="word">
-      <strong>Palo</strong>
-      <span>Everything is okay. Peace.</span>
-    </div>
-
-    <div class="word">
-      <strong>Dene</strong>
-      <span>Home, regardless of location.</span>
-    </div>
-
-    <div class="word">
-      <strong>Luma</strong>
-      <span>The joy of being together.</span>
-    </div>
-
-    <div class="word">
-      <strong>Talo</strong>
-      <span>Pause. Breathe.</span>
-    </div>
-
-    <div class="word">
-      <strong>Astra</strong>
-      <span>A shared path and possibilities ahead.</span>
+    <div class="riddle">
+      <p><strong>04.</strong> What has a neck but no head?</p>
+      <button onclick="reveal(4)">Reveal answer</button>
+      <div class="answer" id="answer4">A bottle.</div>
     </div>
   </div>
 </section>
 
-<section id="games">
-  <div class="label">A little brain exercise</div>
-  <h2>Four little riddles</h2>
+<section>
+  <div class="section-label">chapter four</div>
+  <h2>A note about music</h2>
+  <div class="song-note">
+    Some songs are more than songs.
+    They bring back conversations, laughter,
+    random moments and feelings that are difficult
+    to put into words.
 
-  <div class="card">
-
-    <div class="riddle">
-      <p>What has keys but cannot open a single door?</p>
-      <button onclick="showAnswer(0)">Reveal answer</button>
-      <p class="answer" id="a0">A piano 🎹</p>
-    </div>
-
-    <div class="riddle">
-      <p>The more you take, the more you leave behind. What am I?</p>
-      <button onclick="showAnswer(1)">Reveal answer</button>
-      <p class="answer" id="a1">Footsteps 👣</p>
-    </div>
-
-    <div class="riddle">
-      <p>What gets wetter the more it dries?</p>
-      <button onclick="showAnswer(2)">Reveal answer</button>
-      <p class="answer" id="a2">A towel!</p>
-    </div>
-
-    <div class="riddle">
-      <p>What can travel around the world while staying in one corner?</p>
-      <button onclick="showAnswer(3)">Reveal answer</button>
-      <p class="answer" id="a3">A postage stamp ✉️</p>
-    </div>
-
+    <br><br>
+    This page is waiting for a few of those sounds.
+    Until then, you can decide which song deserves
+    to be the soundtrack of this little book.
   </div>
 </section>
 
-<section id="note">
-  <div class="label">A little birthday note</div>
-  <h2>Keep being you</h2>
+<section>
+  <div class="section-label">the birthday page</div>
+  <h2>For your new chapter</h2>
 
-  <div class="card letter">
-    Happy Birthday, Maria.
-
-    <br><br>
-
-    I hope you never lose that curious side of you.
-    Keep discovering things, learning new words,
-    laughing at ridiculous jokes and finding beauty
-    in the little things.
+  <div class="letter">
+    Happy Birthday ❤️
 
     <br><br>
-
-    May this year bring you opportunities that excite you,
-    people who appreciate you, good health and moments
-    that make you genuinely happy.
-
-    <br><br>
-
-    Keep being wonderfully you.
+    I hope this new year brings you more reasons to
+    smile, more things to be proud of, new places to
+    discover and beautiful moments you never saw coming.
 
     <br><br>
+    Keep being curious. Keep learning. Keep finding
+    joy in the little things. I hope life is gentle with
+    you and that you get opportunities to become
+    everything you dream of becoming.
 
-    <span class="heart">♡</span>
+    <br><br>
+    I made this little book as a collection of things
+    that made me smile. It doesn't need to be perfect.
+    It just needed to exist.
+
+    <div class="signature">Have a beautiful birthday ✿</div>
   </div>
 </section>
 
-<footer>
-  Made with care, one little detail at a time.
-  <p class="heart">✿</p>
+<footer class="footer">
+  Made from little memories and a little imagination.
+  <br>
+  <span>✿</span> December 9 <span>✿</span>
 </footer>
 
+</main>
+
 <script>
-function showAnswer(number) {
-  const answer = document.getElementById("a" + number);
+function reveal(number) {
+  const answer = document.getElementById("answer" + number);
   answer.style.display =
     answer.style.display === "block" ? "none" : "block";
 }
 </script>
-
 </body>
-</html>
+  </html>
+  
