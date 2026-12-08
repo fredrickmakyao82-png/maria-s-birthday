@@ -2,475 +2,372 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>A Little Book of Us</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="A little universe made for Maria.">
+<title>For Maria, beneath the same moon</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=Parisienne&display=swap');
+:root{--night:#080d20;--night2:#10172e;--moon:#f4edda;--silver:#cbd3e5;--lav:#c8b9e9;--gold:#e6d1a4;--muted:#aab2c7;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--script:'Parisienne',cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:var(--night);color:#f5f1e9;font-family:var(--sans);font-weight:300;overflow:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+#sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#202847 0%,#111a34 34%,#080d20 75%);transition:background 2s}
+#sky:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 18% 80%,#35305233,transparent 35%),radial-gradient(ellipse at 82% 45%,#3d426533,transparent 32%);filter:blur(24px);animation:nebula 18s ease-in-out infinite alternate}
+@keyframes nebula{to{transform:translate3d(2%,-2%,0) scale(1.08)}}
+.stars,.stars:before,.stars:after{position:absolute;inset:0;content:"";background-image:radial-gradient(1px 1px at 8% 18%,#fff 90%,transparent),radial-gradient(1px 1px at 25% 73%,#dce5ff 90%,transparent),radial-gradient(1.5px 1.5px at 42% 12%,#fff 90%,transparent),radial-gradient(1px 1px at 67% 29%,#fff 90%,transparent),radial-gradient(1px 1px at 84% 17%,#dce5ff 90%,transparent),radial-gradient(1px 1px at 92% 68%,#fff 90%,transparent),radial-gradient(1.5px 1.5px at 14% 52%,#fff 90%,transparent),radial-gradient(1px 1px at 57% 83%,#dce5ff 90%,transparent),radial-gradient(1px 1px at 76% 88%,#fff 90%,transparent);background-size:370px 310px;opacity:.65;animation:twinkle 7s ease-in-out infinite alternate}
+.stars:before{transform:translate(70px,30px) scale(1.3);opacity:.5;animation-delay:-3s}.stars:after{transform:translate(-50px,90px) scale(.8);opacity:.4;animation-delay:-5s}
+@keyframes twinkle{to{opacity:.22;transform:translateY(-5px)}}
+#app{position:relative;z-index:1;min-height:100svh}
+.scene{position:absolute;inset:0;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:34px 22px calc(34px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transform:translateY(18px) scale(.99);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),visibility 1s;overflow-y:auto}
+.scene.active{opacity:1;visibility:visible;transform:none}
+.inner{width:min(100%,760px);margin:auto;text-align:center;position:relative}
+.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#c5bfd8;margin-bottom:20px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:var(--serif);font-weight:300;line-height:.98;letter-spacing:-.035em}
+h1{font-size:clamp(54px,12vw,100px);margin:0 0 20px}
+h2{font-size:clamp(42px,9vw,72px);margin:0 0 18px}
+.script{font-family:var(--script);font-size:clamp(30px,7vw,48px);color:#e7d8c2}
+.lead{font-size:clamp(14px,3.5vw,17px);line-height:1.8;color:#c4cada;max-width:500px;margin:0 auto 28px}
+.small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8e98b2}
+.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto}
+.btn{border:1px solid #d9d0bd77;background:#e8dfd00d;color:#f5efdf;padding:14px 22px;border-radius:999px;letter-spacing:.12em;text-transform:uppercase;font-size:10px;transition:.35s;backdrop-filter:blur(8px)}
+.btn:hover,.btn:focus-visible{background:#e8dfd022;border-color:#ead8b5;transform:translateY(-2px);outline:none}
+.btn.primary{background:#e8dccb;color:#172039;border-color:#e8dccb}
+.btn.text{border-color:transparent;background:transparent;color:#bfc5d7}
+.btnrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.moon-wrap{position:relative;width:min(62vw,340px);aspect-ratio:1;margin:0 auto 30px;filter:drop-shadow(0 0 34px #d8d4c566)}
+.moon{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffef0 0%,#eee8d8 38%,#c9c4b7 72%,#9697a0 100%);box-shadow:inset -22px -16px 38px #555a6b55,inset 10px 8px 22px #fff9,0 0 80px #d9d7e944;overflow:hidden}
+.moon:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 65% 25%,#8c8e9650 0 5%,transparent 6%),radial-gradient(ellipse at 28% 64%,#8c8e9640 0 8%,transparent 9%),radial-gradient(ellipse at 70% 72%,#85899638 0 6%,transparent 7%),radial-gradient(ellipse at 48% 43%,#777e8a30 0 3%,transparent 4%),radial-gradient(ellipse at 18% 35%,#777e8a28 0 4%,transparent 5%);filter:blur(1px)}
+.moon:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,#fff7 48%,transparent 56%);transform:translateX(-100%);animation:moonshine 10s ease-in-out infinite}
+@keyframes moonshine{55%,100%{transform:translateX(100%)}}
+.crown{position:absolute;top:34%;left:49%;width:76px;height:38px;opacity:0;transform:translate(-50%,15px) scale(.7);transition:1.4s;filter:drop-shadow(0 2px 5px #554a38)}
+.crown.show{opacity:.75;transform:translate(-50%,0) scale(1)}
+.crown svg{width:100%;height:100%}
+.moonhint{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);font:italic 17px var(--serif);color:#55596a;opacity:0;transition:1s;white-space:nowrap}
+.moonhint.show{opacity:.8}
+.countdown{display:flex;justify-content:center;gap:clamp(10px,4vw,28px);margin:25px 0 30px}
+.timeunit{min-width:55px}
+.timeunit strong{display:block;font:300 clamp(30px,7vw,48px) var(--serif);color:#f4e9d4}
+.timeunit span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#9ea7bd}
+#gate{max-width:390px;margin:24px auto 0;display:flex;gap:8px}
+#pass{min-width:0;flex:1;text-align:center;letter-spacing:.35em;color:#fff;background:#ffffff0b;border:1px solid #d9d0bd55;border-radius:999px;padding:14px 10px;outline:none}
+#pass:focus{border-color:#e7d5b2}
+#gate button{white-space:nowrap}
+#wrong{height:18px;color:#d9aeb8;font-size:12px;margin-top:9px}
+.butterfly{position:fixed;width:34px;height:28px;z-index:4;pointer-events:none;opacity:.9;filter:drop-shadow(0 0 10px #d8c7ff99);animation:drift 12s ease-in-out infinite}
+.butterfly:before,.butterfly:after{content:"";position:absolute;top:2px;width:17px;height:24px;background:linear-gradient(135deg,#f7e8ff,#b9a7e9 60%,#7e80b9);border:1px solid #fff9}
+.butterfly:before{left:0;border-radius:90% 15% 80% 20%;transform-origin:100% 80%;animation:wing .35s ease-in-out infinite alternate}
+.butterfly:after{right:0;border-radius:15% 90% 20% 80%;transform-origin:0 80%;animation:wing .35s ease-in-out infinite alternate-reverse}
+@keyframes wing{to{transform:scaleX(.12)}}
+@keyframes drift{0%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(32px,-55px) rotate(12deg)}55%{transform:translate(-24px,-95px) rotate(-14deg)}100%{transform:translate(0,0) rotate(-8deg)}}
+.jar{position:relative;width:150px;height:190px;margin:20px auto 24px;border:1px solid #d8d8e877;border-radius:42% 42% 28% 28% / 22% 22% 15% 15%;background:linear-gradient(110deg,#ffffff13,#c5c8df08 40%,#ffffff18);box-shadow:inset 10px 0 20px #fff1,0 0 50px #9f91d522;backdrop-filter:blur(5px);cursor:pointer;transition:transform .5s}
+.jar:before{content:"";position:absolute;top:-10px;left:28px;width:92px;height:17px;border:1px solid #e7d8c888;border-radius:5px;background:#c9c4d433}
+.jar:after{content:"";position:absolute;inset:12px 10px 10px;border-radius:45% 45% 25% 25%;border-left:1px solid #fff5;pointer-events:none}
+.jar:hover{transform:translateY(-5px)}
+.jar.open{transform:translateY(-8px) rotate(-4deg);opacity:.3}
+.jarbutterfly{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.5)}
+.jarbutterfly:before,.jarbutterfly:after{background:linear-gradient(135deg,#fff2d8,#d5b6ed 60%,#9695c9)}
+.memoryline{font:italic 24px var(--serif);color:#e9dfd0;max-width:520px;margin:22px auto;line-height:1.35}
+.memory-sub{font-size:13px;color:#aeb7cb;line-height:1.8;max-width:460px;margin:auto}
+.memory-orbit{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:28px auto}
+.memory-orbit button{border:1px solid #d9d0bd44;background:#ffffff08;color:#d9d9e4;border-radius:30px;padding:11px 16px;font:italic 16px var(--serif);transition:.3s}
+.memory-orbit button.active{background:#e8dfd022;border-color:#e7d5b2;color:#fff}
+.memory-reveal{min-height:70px;max-width:500px;margin:18px auto 0;color:#c4cada;font-size:14px;line-height:1.8}
+.photo-stage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:540px;margin:30px auto}
+.photo-stage.permanent-photos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;gap:14px}
+.permanent-photos .photo-slot{margin:0;aspect-ratio:4/5;padding:0;border:1px solid #e6d9c466;border-radius:5px;overflow:hidden;background:#171827;box-shadow:0 12px 35px #0005}
+.permanent-photos .photo-slot:nth-child(2),.permanent-photos .photo-slot:nth-child(3){transform:none}
+.permanent-photos .photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.permanent-photos .photo-slot figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 8px 9px;background:linear-gradient(transparent,#090b16d9);color:#f1e8da;font:italic 13px var(--serif);text-align:center}
 
-:root {
-  --paper:#f7efdf;
-  --paper2:#fffaf0;
-  --ink:#49352f;
-  --rose:#a65f65;
-  --olive:#777b59;
-  --line:#dfcdb4;
-}
+.photo-slot{aspect-ratio:3/4;border:1px solid #e6d9c444;background:linear-gradient(145deg,#ffffff13,#ffffff03);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:8px;color:#c7c4d2}
+.photo-slot:nth-child(2){transform:translateY(18px)}
+.photo-slot:nth-child(3){transform:translateY(-5px)}
+.photo-slot span{font:italic 18px var(--serif)}
+.photo-slot small{font-size:8px;letter-spacing:.15em;text-transform:uppercase;margin-top:9px;color:#9ea6bb}
+.photo-slot input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-note{font-size:11px;color:#8e98b2;line-height:1.6}
+.record-wrap{width:190px;height:190px;margin:25px auto;position:relative;display:grid;place-items:center}
+.record{width:100%;height:100%;border-radius:50%;background:repeating-radial-gradient(circle,#171a27 0 2px,#25283a 3px 4px,#101321 5px 7px);box-shadow:0 0 50px #a89ac433;display:grid;place-items:center;animation:spin 9s linear infinite;animation-play-state:paused}
+.record.playing{animation-play-state:running}
+.record:before{content:"";width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#e9d9b8,#a78b6b);box-shadow:0 0 18px #e7d5b288}
+.record:after{content:"M";position:absolute;font:italic 23px var(--serif);color:#30263b}
+@keyframes spin{to{transform:rotate(360deg)}}
+.audio-controls{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
+.audio-controls input{max-width:120px}
+.letter-paper{max-width:590px;margin:26px auto 0;padding:clamp(22px,6vw,42px);background:linear-gradient(135deg,#eee6d8,#d9d0c2);color:#29283a;text-align:left;box-shadow:0 20px 70px #0006;position:relative}
+.letter-paper:before{content:"";position:absolute;inset:8px;border:1px solid #8c806b55;pointer-events:none}
+.letter-top{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#847a6d;margin-bottom:22px}
+#letterText{font:italic clamp(17px,4vw,21px)/1.65 var(--serif);white-space:pre-wrap;min-height:190px}
+.letter-sign{font:30px var(--script);color:#6e5d63;text-align:right;margin-top:20px}
+#letterControls{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.final-moon{width:min(44vw,210px);margin:0 auto 28px}
 
-* { box-sizing:border-box; }
+.cake-stage{position:relative;width:min(76vw,340px);height:260px;margin:12px auto 22px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 22px 24px #0007)}
+.cake-plate{position:absolute;bottom:7px;width:100%;height:28px;border-radius:50%;background:linear-gradient(180deg,#e9e0d6,#8f8794 48%,#34354d 70%);box-shadow:0 7px 18px #0007}
+.cake-base{position:absolute;bottom:28px;width:76%;height:105px;border-radius:18px 18px 22px 22px;background:linear-gradient(90deg,#9c6384,#f1c5d0 22%,#e8aebf 65%,#865575);box-shadow:inset 10px 0 15px #fff4,inset -12px 0 18px #44213c55}
+.cake-base:before{content:"";position:absolute;top:0;left:0;right:0;height:25px;border-radius:18px 18px 50% 50%;background:linear-gradient(90deg,#fff0e5,#f9d9df 45%,#dca6bc);box-shadow:0 5px 9px #5e334755}
+.cake-top{position:absolute;bottom:119px;width:76%;height:56px;border-radius:50%;background:radial-gradient(ellipse at 45% 35%,#fff2e8,#f4cbd4 56%,#c28ba7);box-shadow:inset 0 -7px 10px #81516b44}
+.cake-drip{position:absolute;bottom:97px;left:16%;width:12px;height:35px;border-radius:0 0 10px 10px;background:#f7d9df;box-shadow:42px 5px 0 -1px #f7d9df,87px -2px 0 #f7d9df,132px 4px 0 -1px #f7d9df,176px -1px 0 #f7d9df}
+.candles{position:absolute;bottom:166px;display:flex;gap:24px;z-index:2}
+.candle{width:9px;height:44px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#f7e7c8 0 5px,#caa8c9 5px 9px);position:relative}
+.flame{position:absolute;width:13px;height:20px;left:-2px;top:-20px;border-radius:60% 40% 55% 45%;background:radial-gradient(ellipse at 50% 70%,#fffbd5 0 18%,#ffd77b 40%,#f59b51 72%,transparent 74%);filter:drop-shadow(0 0 8px #ffc66c);transform-origin:50% 100%;animation:flicker .7s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:rotate(7deg) scale(.88);filter:drop-shadow(0 0 13px #ffd68a)}}
+.cake-stage.blown .flame{opacity:0;transform:scale(.1) translateY(-12px);transition:.5s}
+.cake-sparkle{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 17% 38%,#f9e6b888 0 1px,transparent 3px),radial-gradient(circle at 83% 42%,#f9e6b888 0 1px,transparent 3px),radial-gradient(circle at 28% 78%,#f9e6b888 0 1px,transparent 3px),radial-gradient(circle at 76% 75%,#f9e6b888 0 1px,transparent 3px);animation:twinkle 3s ease-in-out infinite alternate}
+.birthday-title{font:clamp(30px,7vw,48px) var(--script);color:#f0d7bb}
 
-html { scroll-behavior:smooth; }
-
-body {
-  margin:0;
-  color:var(--ink);
-  font-family:'DM Sans',sans-serif;
-  background:
-    radial-gradient(ellipse at 10% 10%,#e8d9bd 0,transparent 35%),
-    radial-gradient(ellipse at 90% 40%,#e9d8cb 0,transparent 35%),
-    #eee2cc;
-}
-
-.page {
-  max-width:850px;
-  margin:25px auto;
-  padding:clamp(16px,5vw,48px);
-  background:var(--paper);
-  box-shadow:0 12px 45px #5a403326;
-  border:1px solid #e2d2b9;
-  position:relative;
-  overflow:hidden;
-}
-
-.page:before {
-  content:"";
-  position:absolute;
-  top:0;bottom:0;left:12px;
-  width:2px;
-  background:#d9bfa9;
-  opacity:.6;
-}
-
-.top-note {
-  text-align:center;
-  font-family:'Kalam',cursive;
-  color:var(--rose);
-  font-size:15px;
-  letter-spacing:1px;
-}
-
-.cover {
-  min-height:390px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:35px 12px;
-  position:relative;
-  border-bottom:1px dashed #c9b59a;
-}
-
-.flower {
-  color:var(--olive);
-  font-size:32px;
-  letter-spacing:10px;
-  margin:15px 0;
-}
-
-.cover h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(48px,10vw,82px);
-  font-weight:500;
-  line-height:.95;
-  margin:12px 0;
-  color:#70464a;
-}
-
-.cover p {
-  font-family:'Kalam',cursive;
-  font-size:19px;
-  color:#806c58;
-}
-
-.date {
-  margin-top:22px;
-  font-size:12px;
-  letter-spacing:3px;
-  color:var(--olive);
-  text-transform:uppercase;
-}
-
-.sticker {
-  position:absolute;
-  right:4%;
-  top:13%;
-  transform:rotate(10deg);
-  border:1px solid #c58f89;
-  padding:10px 13px;
-  color:var(--rose);
-  font-family:'Kalam',cursive;
-  font-size:14px;
-}
-
-section {
-  padding:38px 0;
-  border-bottom:1px dashed #c9b59a;
-}
-
-.section-label {
-  text-align:center;
-  color:var(--olive);
-  font-size:11px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-}
-
-h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:38px;
-  text-align:center;
-  font-weight:500;
-  color:#70464a;
-  margin:8px 0 24px;
-}
-
-.intro {
-  text-align:center;
-  max-width:550px;
-  margin:0 auto;
-  line-height:1.8;
-  color:#746052;
-}
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px;
-  margin-top:28px;
-}
-
-.polaroid {
-  background:#fffdf7;
-  padding:11px 11px 17px;
-  box-shadow:0 5px 13px #6c50301c;
-  transform:rotate(-1.5deg);
-}
-
-.polaroid:nth-child(even) { transform:rotate(1.8deg); }
-
-.photo-space {
-  min-height:145px;
-  background:
-    linear-gradient(135deg,#e8d9c4,#f2e8d8);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:#927c68;
-  font-family:'Kalam',cursive;
-  padding:15px;
-  font-size:15px;
-}
-
-.polaroid p {
-  font-family:'Kalam',cursive;
-  text-align:center;
-  margin:12px 0 0;
-  font-size:15px;
-}
-
-.small-date {
-  text-align:center;
-  font-size:10px;
-  color:#9a8977;
-  margin-top:4px;
-}
-
-.dictionary {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:25px;
-}
-
-.word {
-  background:#fffaf0;
-  padding:17px;
-  border:1px solid #e5d6bf;
-  box-shadow:2px 3px 0 #e8dac7;
-}
-
-.word h3 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  color:var(--rose);
-  margin:0 0 5px;
-}
-
-.word p {
-  font-size:13px;
-  line-height:1.6;
-  margin:0;
-  color:#776454;
-}
-
-.word small {
-  display:block;
-  margin-top:9px;
-  font-family:'Kalam',cursive;
-  color:var(--olive);
-}
-
-.game {
-  max-width:570px;
-  margin:auto;
-}
-
-.riddle {
-  background:#fffaf0;
-  border:1px solid #e3d4bd;
-  padding:19px;
-  margin:13px 0;
-}
-
-.riddle p {
-  line-height:1.6;
-  margin-top:0;
-}
-
-.riddle button {
-  background:#806b56;
-  border:0;
-  color:white;
-  border-radius:20px;
-  padding:9px 17px;
-  font-family:inherit;
-  cursor:pointer;
-}
-
-.answer {
-  display:none;
-  color:var(--olive);
-  font-family:'Kalam',cursive;
-  margin-top:12px;
-}
-
-.song-note {
-  max-width:520px;
-  margin:auto;
-  padding:22px;
-  background:#eee4d2;
-  text-align:center;
-  font-family:'Kalam',cursive;
-  line-height:1.8;
-  transform:rotate(-.5deg);
-}
-
-.letter {
-  max-width:580px;
-  margin:auto;
-  padding:25px;
-  background:#fffaf0;
-  border:1px solid #e4d5bf;
-  box-shadow:3px 4px 0 #e6d7c2;
-  line-height:1.9;
-  color:#665346;
-}
-
-.letter .signature {
-  font-family:'Kalam',cursive;
-  color:var(--rose);
-  font-size:21px;
-  text-align:right;
-  margin-top:20px;
-}
-
-.footer {
-  padding:35px 0 12px;
-  text-align:center;
-  font-family:'Kalam',cursive;
-  color:#8a7561;
-}
-
-.footer span { color:var(--rose); }
-
-@media(max-width:520px) {
-  .page { margin:0; padding:25px 23px; }
-  .gallery { gap:13px; }
-  .photo-space { min-height:115px; font-size:13px; }
-  .dictionary { gap:9px; }
-  .word { padding:13px; }
-  .word h3 { font-size:22px; }
-  .sticker { right:0; top:7%; }
-}
+.footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#77819c;z-index:2;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:42px;transform:translate(-50%,20px);opacity:0;background:#e9e0d1;color:#172039;padding:12px 18px;border-radius:30px;font-size:12px;z-index:10;transition:.5s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.scene{padding-left:18px;padding-right:18px}.moon-wrap{width:min(65vw,290px)}.photo-stage{gap:7px}.photo-slot span{font-size:15px}.btn{padding:13px 17px}.footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-<main class="page">
-
-<div class="top-note">a little collection, made with care</div>
-
-<header class="cover">
-  <div class="sticker">for your day ♡</div>
-  <div class="flower">✿ ❀ ✿</div>
-  <p>To someone who makes ordinary moments special</p>
-  <h1>A Little<br>Book of Us</h1>
-  <p>Some moments deserve their own pages.</p>
-  <div class="date">December 9 · Your Birthday</div>
-  <div class="flower">❀</div>
-</header>
-
-<section>
-  <div class="section-label">chapter one</div>
-  <h2>A few little moments</h2>
-  <p class="intro">
-    Not every beautiful thing needs a grand occasion.
-    Sometimes it is the small, ordinary moments that
-    become the ones we remember.
-  </p>
-
-  <div class="gallery">
-    <div class="polaroid">
-      <div class="photo-space">A little space for a favourite photo</div>
-      <p>The beginning of a story</p>
-      <div class="small-date">A moment worth keeping</div>
+<div id="sky"><div class="stars"></div></div>
+<div id="app">
+  <section class="scene active" id="s0">
+    <div class="inner">
+      <div class="eyebrow">A small universe · just for you</div>
+      <div class="moon-wrap"><div class="moon"></div><div class="crown" id="crown"><svg viewBox="0 0 100 48" fill="none"><path d="M8 38L16 8L37 27L50 3L64 27L85 8L93 38Z" stroke="#8f7959" stroke-width="3" stroke-linejoin="round"/><path d="M12 42H89" stroke="#8f7959" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="3" r="3" fill="#8f7959"/></svg></div><div class="moonhint" id="moonhint">there you are...</div></div>
+      <div class="script">Maria, this is yours.</div>
+      <h1>Under the<br>same moon.</h1>
+      <p class="lead">A little world has been waiting quietly for your birthday.</p>
+      <div class="rule"></div>
+      <p class="small">A date only two people would understand</p>
+      <form id="gate">
+        <input id="pass" type="password" inputmode="numeric" maxlength="5" placeholder="•• ••" aria-label="Secret code" autocomplete="off">
+        <button class="btn primary" type="submit">Enter</button>
+      </form>
+      <div id="wrong" aria-live="polite"></div>
+      <div class="small">A little hint: our birthdays</div>
     </div>
+  </section>
 
-    <div class="polaroid">
-      <div class="photo-space">A place for another memory</div>
-      <p>One of those little days</p>
-      <div class="small-date">Saved in these pages</div>
+  <section class="scene" id="s1">
+    <div class="inner">
+      <div class="eyebrow">A little birthday surprise · just for you</div>
+      <div class="moon-wrap"><div class="moon"></div></div>
+      <div class="script">Almost your day</div>
+      <h2>The night is<br>holding its breath.</h2>
+      <p class="lead">Stay a little. The sky has something to tell you when the date turns.</p>
+      <div class="countdown" aria-live="polite">
+        <div class="timeunit"><strong id="days">00</strong><span>Days</span></div>
+        <div class="timeunit"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="timeunit"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="timeunit"><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+      <p class="small" id="waitline">The little universe opens at midnight.</p>
+      <div class="btnrow"><button class="btn" id="peek">Let me wander a little</button><button class="btn text" id="enterNow" hidden>Open my birthday world</button></div>
     </div>
+  </section>
 
-    <div class="polaroid">
-      <div class="photo-space">A smile belongs here</div>
-      <p>Something to smile about</p>
-      <div class="small-date">A little piece of happiness</div>
+  <section class="scene" id="s2">
+    <div class="inner">
+      <div class="eyebrow">A memory from beneath this sky</div>
+      <div class="moon-wrap" id="moonExplore"><div class="moon"></div><div class="crown" id="crown2"><svg viewBox="0 0 100 48" fill="none"><path d="M8 38L16 8L37 27L50 3L64 27L85 8L93 38Z" stroke="#8f7959" stroke-width="3" stroke-linejoin="round"/><path d="M12 42H89" stroke="#8f7959" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+      <div class="script">Look a little closer</div>
+      <h2>We don't always<br>see the same thing.</h2>
+      <p class="lead">You once told me what you used to see in the full moon. I looked again after that conversation.</p>
+      <button class="btn primary" id="findKing">Look for your crowned king</button>
+      <p class="memoryline" id="moonCaption" hidden>Somewhere in those craters, a king is still lying on his back.</p>
+      <div class="btnrow"><button class="btn text next" data-next="3">Continue</button></div>
     </div>
+  </section>
 
-    <div class="polaroid">
-      <div class="photo-space">One more memory goes here</div>
-      <p>And another page</p>
-      <div class="small-date">The collection continues</div>
+  <section class="scene" id="s3">
+    <div class="inner">
+      <div class="eyebrow">A little thing you once said</div>
+      <div class="script">Keep them for me...</div>
+      <h2>Butterflies<br>were always yours.</h2>
+      <p class="lead">You once told me to keep the butterflies for you. I think it's time to let a few go.</p>
+      <div class="jar" id="jar" role="button" tabindex="0" aria-label="Release the butterflies"><div class="butterfly jarbutterfly"></div></div>
+      <p class="small" id="jarhint">Tap the little lantern</p>
+      <p class="memoryline" id="butterflyMessage" hidden>Remember when you told me to keep the butterflies for you?</p>
+      <div class="btnrow"><button class="btn text next" data-next="4">Follow them</button></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="section-label">chapter two</div>
-  <h2>Our little dictionary</h2>
-  <p class="intro">
-    Remember these? Or should we learn them all over again?
-    A tiny language we once made up, just for fun.
-  </p>
-
-  <div class="dictionary">
-    <div class="word"><h3>Vora</h3><p>The unique bond between us.</p><small>noun · our own word</small></div>
-    <div class="word"><h3>Suna</h3><p>A place where you feel safe.</p><small>noun · our own word</small></div>
-    <div class="word"><h3>Miri</h3><p>Warmth and the comfort of being close.</p><small>noun · our own word</small></div>
-    <div class="word"><h3>Kalo</h3><p>I am here with you. I am listening.</p><small>phrase · our own word</small></div>
-    <div class="word"><h3>Zaya</h3><p>A shared secret or inside joke.</p><small>noun · our own word</small></div>
-    <div class="word"><h3>Palo</h3><p>Everything is okay. Breathe.</p><small>phrase · our own word</small></div>
-    <div class="word"><h3>Dene</h3><p>Home, regardless of the place.</p><small>noun · our own word</small></div>
-    <div class="word"><h3>Luma</h3><p>The joy of simply being together.</p><small>noun · our own word</small></div>
-    <div class="word"><h3>Talo</h3><p>A little reminder to pause and breathe.</p><small>phrase · our own word</small></div>
-    <div class="word"><h3>Astra</h3><p>A path or future we imagine.</p><small>noun · our own word</small></div>
-  </div>
-</section>
-
-<section>
-  <div class="section-label">chapter three</div>
-  <h2>A little brain break</h2>
-  <p class="intro">Let's see if these riddles can catch you out.</p>
-
-  <div class="game">
-    <div class="riddle">
-      <p><strong>01.</strong> What has keys but cannot open a single lock?</p>
-      <button onclick="reveal(1)">Reveal answer</button>
-      <div class="answer" id="answer1">A piano.</div>
+  <section class="scene" id="s4">
+    <div class="inner">
+      <div class="eyebrow">Not a timeline. Just little things that stayed.</div>
+      <div class="script">The small things</div>
+      <h2>Some memories<br>don't need a date.</h2>
+      <p class="lead">Touch one. There's a little memory tucked inside.</p>
+      <div class="memory-orbit">
+        <button data-memory="meeting">A beginning</button>
+        <button data-memory="tambi">A familiar taste</button>
+        <button data-memory="banter">Our little world</button>
+      </div>
+      <div class="memory-reveal" id="memoryReveal">A stationery shop. A CV. An ordinary day that quietly became something else.</div>
+      <div class="photo-stage permanent-photos">
+        <figure class="photo-slot"><img src="assets/memory-1.jpg" alt="A close selfie together"><figcaption>One of our little moments</figcaption></figure>
+        <figure class="photo-slot"><img src="assets/memory-2.jpg" alt="A kiss on the cheek"><figcaption>A moment worth keeping</figcaption></figure>
+        <figure class="photo-slot"><img src="assets/memory-3.jpg" alt="A playful moment together"><figcaption>Still makes me smile</figcaption></figure>
+        <figure class="photo-slot"><img src="assets/memory-4.jpg" alt="Smiling together"><figcaption>A memory to keep</figcaption></figure>
+      </div>
+      <p class="photo-note">Four moments, kept together in one little place.</p>
+      <div class="btnrow"><button class="btn text next" data-next="5">A little music</button></div>
     </div>
+  </section>
 
-    <div class="riddle">
-      <p><strong>02.</strong> The more you take, the more you leave behind. What are they?</p>
-      <button onclick="reveal(2)">Reveal answer</button>
-      <div class="answer" id="answer2">Footsteps.</div>
+  <section class="scene" id="s5">
+    <div class="inner">
+      <div class="eyebrow">For the songs we traded</div>
+      <div class="script">One line from you, one from me</div>
+      <h2>Somewhere between<br>the songs.</h2>
+      <p class="lead">Remember our mashup game? This little record is waiting for a song of its own.</p>
+      <div class="record-wrap"><div class="record" id="record"></div></div>
+      <div class="audio-controls">
+        <button class="btn primary" id="audioToggle">Play</button>
+      </div>
+      <p class="photo-note" id="audioNote">The birthday soundtrack will play here when its audio file is added to the site's assets folder.</p>
+      <audio id="audio" preload="none" src="assets/birthday-song.mp3"></audio>
+      <div class="btnrow"><button class="btn text next" data-next="6">There's a letter</button></div>
     </div>
+  </section>
 
-    <div class="riddle">
-      <p><strong>03.</strong> What gets wetter the more it dries?</p>
-      <button onclick="reveal(3)">Reveal answer</button>
-      <div class="answer" id="answer3">A towel.</div>
+  <section class="scene" id="s6">
+    <div class="inner">
+      <div class="eyebrow">A few words, written slowly</div>
+      <div class="script">For you, Maria</div>
+      <div class="letter-paper">
+        <div class="letter-top">A birthday letter · December 9</div>
+        <div id="letterText"></div>
+        <div class="letter-sign" id="sign" hidden>— from me</div>
+      </div>
+      <div id="letterControls"><button class="btn" id="letterPause">Pause</button><button class="btn" id="letterSkip">Read it all</button></div>
+      <div class="btnrow"><button class="btn primary next" data-next="7">One last thing</button></div>
     </div>
+  </section>
 
-    <div class="riddle">
-      <p><strong>04.</strong> What has a neck but no head?</p>
-      <button onclick="reveal(4)">Reveal answer</button>
-      <div class="answer" id="answer4">A bottle.</div>
+  <section class="scene" id="s7">
+    <div class="inner">
+      <div class="eyebrow">And now, the most important part</div>
+      <div class="script">Make a wish, Maria</div>
+      <h2>It's your<br>birthday.</h2>
+      <div class="cake-stage" id="cakeStage" aria-label="A birthday cake with three lit candles">
+        <div class="cake-sparkle"></div>
+        <div class="candles"><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div></div>
+        <div class="cake-top"></div><div class="cake-drip"></div><div class="cake-base"></div><div class="cake-plate"></div>
+      </div>
+      <p class="lead" id="cakePrompt">Three little lights. One very important wish. Tap below when you're ready.</p>
+      <div class="btnrow"><button class="btn primary" id="blowCandles">Blow out the candles</button></div>
+      <p class="small" style="margin-top:22px">Today is yours · your moment</p>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="section-label">chapter four</div>
-  <h2>A note about music</h2>
-  <div class="song-note">
-    Some songs are more than songs.
-    They bring back conversations, laughter,
-    random moments and feelings that are difficult
-    to put into words.
-
-    <br><br>
-    This page is waiting for a few of those sounds.
-    Until then, you can decide which song deserves
-    to be the soundtrack of this little book.
-  </div>
-</section>
-
-<section>
-  <div class="section-label">the birthday page</div>
-  <h2>For your new chapter</h2>
-
-  <div class="letter">
-    Happy Birthday ❤️
-
-    <br><br>
-    I hope this new year brings you more reasons to
-    smile, more things to be proud of, new places to
-    discover and beautiful moments you never saw coming.
-
-    <br><br>
-    Keep being curious. Keep learning. Keep finding
-    joy in the little things. I hope life is gentle with
-    you and that you get opportunities to become
-    everything you dream of becoming.
-
-    <br><br>
-    I made this little book as a collection of things
-    that made me smile. It doesn't need to be perfect.
-    It just needed to exist.
-
-    <div class="signature">Have a beautiful birthday ✿</div>
-  </div>
-</section>
-
-<footer class="footer">
-  Made from little memories and a little imagination.
-  <br>
-  <span>✿</span> December 9 <span>✿</span>
-</footer>
-
-</main>
-
+  </section>
+  <section class="scene" id="s8">
+    <div class="inner">
+      <div class="eyebrow">Beneath the same moon</div>
+      <div class="moon-wrap final-moon"><div class="moon"></div><div class="crown show"><svg viewBox="0 0 100 48" fill="none"><path d="M8 38L16 8L37 27L50 3L64 27L85 8L93 38Z" stroke="#8f7959" stroke-width="3" stroke-linejoin="round"/><path d="M12 42H89" stroke="#8f7959" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+      <div class="birthday-title">Happy birthday</div>
+      <h1>Maria.</h1>
+      <p class="lead">May this new chapter be gentle with you, generous to you, and full of reasons to smile.</p>
+      <div class="rule"></div>
+      <p class="memoryline">And may you never run out of butterflies.</p>
+      <p class="small">With care · beneath the same moon</p>
+      <div class="btnrow"><button class="btn" id="again">Stay beneath the moon</button></div>
+    </div>
+  </section>
+</div>
+<div class="footer">made quietly · with care</div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-function reveal(number) {
-  const answer = document.getElementById("answer" + number);
-  answer.style.display =
-    answer.style.display === "block" ? "none" : "block";
-}
+(() => {
+  const birthday = new Date('2026-12-09T00:00:00+03:00').getTime();
+  const scenes = [...document.querySelectorAll('.scene')];
+  let current = 0, unlocked = false, timer = null, letterTimer = null, letterIndex = 0, paused = false;
+  const letter = `Maria,
+
+I wanted to make you something that held a few of the little things I remember.
+
+The day at the stationery shop. The conversations that wandered into their own little world. The day you said you missed my tambi. And that full-moon night when you told me about the crowned king you used to see lying on his back.
+
+I remembered the butterflies too. So I let a few of them loose in here.
+
+I hope today gives you room to feel celebrated. I hope the year ahead brings you good surprises, kind people, peaceful days and beautiful things to look forward to.
+
+Thank you for the memories, the laughter and all the small moments that found a place in my heart.
+
+Happy birthday, Maria. I hope it's a lovely one.`;
+  const $ = id => document.getElementById(id);
+  function showScene(n){ current=n; scenes.forEach((s,i)=>s.classList.toggle('active',i===n)); if(n===6) startLetter(); if(n===8) releaseButterflies(18); window.scrollTo(0,0); }
+  function releaseButterflies(count=7){
+    for(let i=0;i<count;i++){
+      const b=document.createElement('div'); b.className='butterfly';
+      b.style.left=(5+Math.random()*90)+'vw'; b.style.top=(25+Math.random()*65)+'vh';
+      b.style.animationDuration=(8+Math.random()*9)+'s'; b.style.animationDelay=(Math.random()*2)+'s';
+      b.style.transform=`scale(${.55+Math.random()*.8})`; document.body.appendChild(b);
+      setTimeout(()=>b.remove(),18000);
+    }
+  }
+  function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+  function enterAfterGate(){
+    if(Date.now()>=birthday){unlocked=true;showScene(2);return}
+    showScene(1); updateCountdown();
+    timer=setInterval(updateCountdown,1000);
+  }
+  function updateCountdown(){
+    const diff=birthday-Date.now();
+    if(diff<=0){
+      clearInterval(timer);$('days').textContent='00';$('hours').textContent='00';$('minutes').textContent='00';$('seconds').textContent='00';
+      $('waitline').textContent='It is your day. The little universe is open.';
+      $('enterNow').hidden=false;
+      if(!unlocked){unlocked=true;setTimeout(()=>showScene(2),1800)}
+      return;
+    }
+    const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+    $('days').textContent=String(d).padStart(2,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0');
+  }
+  $('gate').addEventListener('submit',e=>{
+    e.preventDefault(); const code=$('pass').value.replace(/\s/g,'');
+    if(code==='2309'){$('wrong').textContent='';$('pass').blur();enterAfterGate()}
+    else{$('wrong').textContent='Not quite. Try the two birthdays together.';$('pass').value=''}
+  });
+  $('peek').addEventListener('click',()=>{toast('The butterflies are already awake.');releaseButterflies(5)});
+  $('enterNow').addEventListener('click',()=>showScene(2));
+  document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>showScene(Number(b.dataset.next))));
+  $('findKing').addEventListener('click',()=>{$('crown2').classList.add('show');$('moonCaption').hidden=false;$('findKing').textContent='Found him';});
+  $('jar').addEventListener('click',openJar);$('jar').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openJar()}});
+  function openJar(){if($('jar').classList.contains('open'))return;$('jar').classList.add('open');$('jarhint').textContent='There they go...';$('butterflyMessage').hidden=false;releaseButterflies(18)}
+  const memories={
+    meeting:'A stationery shop. A CV. An ordinary day that quietly became something else.',
+    tambi:'You said you missed the tambi I cooked for you. It made me smile that such a simple day stayed with you.',
+    banter:'Riddles, song mashups, silly conversations and our own little language. Somehow, the smallest things became our own world.'
+  };
+  document.querySelectorAll('[data-memory]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-memory]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('memoryReveal').textContent=memories[b.dataset.memory]}));
+  const audio=$('audio'),record=$('record');
+  $('audioToggle').addEventListener('click',async()=>{
+    try{
+      if(audio.paused){await audio.play();$('audioToggle').textContent='Pause';record.classList.add('playing');$('audioNote').textContent='A little music, just for this moment.'}
+      else{audio.pause();$('audioToggle').textContent='Play';record.classList.remove('playing')}
+    }catch(e){toast('The birthday song has not been added yet')}
+  });
+  audio.addEventListener('ended',()=>{$('audioToggle').textContent='Play';record.classList.remove('playing')});
+  function startLetter(){
+    if(letterTimer||letterIndex>=letter.length)return;
+    paused=false;$('letterPause').textContent='Pause';
+    letterTimer=setInterval(()=>{if(paused)return;letterIndex++;$('letterText').textContent=letter.slice(0,letterIndex);if(letterIndex>=letter.length){clearInterval(letterTimer);letterTimer=null;$('sign').hidden=false;$('letterPause').textContent='Finished'}},32);
+  }
+  $('letterPause').addEventListener('click',()=>{if(letterIndex>=letter.length)return;paused=!paused;$('letterPause').textContent=paused?'Resume':'Pause'});
+  $('letterSkip').addEventListener('click',()=>{clearInterval(letterTimer);letterTimer=null;letterIndex=letter.length;$('letterText').textContent=letter;$('sign').hidden=false;$('letterPause').textContent='Finished'});
+  $('blowCandles').addEventListener('click',()=>{
+    if($('cakeStage').classList.contains('blown')){showScene(8);return}
+    $('cakeStage').classList.add('blown');
+    $('cakePrompt').textContent='Wish made. May the year ahead bring you beautiful things.';
+    $('blowCandles').textContent='See your birthday wish';
+    releaseButterflies(24);
+  });
+  $('again').addEventListener('click',()=>{showScene(2);releaseButterflies(8)});
+  // A few quiet butterflies drift through the opening scene.
+  releaseButterflies(4);
+  // If opened after the birthday, the password still works but there is no stale countdown.
+})();
 </script>
 </body>
-  </html>
-  
+</html>
